@@ -1,0 +1,10 @@
+FROM golang:1.24
+
+WORKDIR /backend
+COPY example-app/backend .
+
+RUN go build
+
+EXPOSE 8080
+ENV REQUEST_ORIGIN=http://localhost:5001
+CMD ["./server"]
