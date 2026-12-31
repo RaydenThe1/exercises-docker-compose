@@ -1,4 +1,9 @@
 services:
+ database:
+  image: postgres:18
+  restart: unless-stopped
+  environment:
+   POSTGRES_PASSWORD: postgres
  redis:
   image: redis:8.8.6-trixie
  frontend:
@@ -8,8 +13,11 @@ services:
    context: ..
    dockerfile: 2_03-10/Dockerfile.frontend
  backend:
+  depends_on:
+   - database
   environment:
-   - REDIS_HOST=redis
+   POSTGRES_HOST: database
+   REDIS_HOST: redis
   restart: unless-stopped
   ports:
    - "8080:8080"
